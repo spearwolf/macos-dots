@@ -41,7 +41,7 @@ Das Template wurde mit Ghostty 1.4 aus `ghostty +show-config --default --docs` n
 
 Die beiden Configs sind aufeinander abgestimmt; wer eine ändert, muss die andere mitdenken:
 
-- **Farben:** Beide nutzen die TokyoNight-Palette (Ghostty `theme = TokyoNight`, tmux-Statuszeile mit `#1a1b26`, `#7aa2f7`, `#bb9af7`, `#565f89`).
+- **Farben:** Beide nutzen die Kanagawa-Dragon-Palette (Ghostty `theme = Kanagawa Dragon`, eigener `background`-Override entfernt; tmux-Statuszeile mit `#181616`, `#8ba4b0`, `#a292a3`, `#737c73`, Prefix-Signal `#e46876`). Werte stammen aus der Theme-Datei `/Applications/Ghostty.app/Contents/Resources/ghostty/themes/Kanagawa Dragon`.
 - **Cursor:** Ghostty setzt Block + Blink; tmux reicht DECSCUSR per `terminal-overrides` (`Ss`/`Se`) an Ghostty durch.
 - **Scroll-Keybinds:** tmux bindet `C-S-Up/Down/PPage/NPage/Home/End` (ohne Prefix) zum Scrollen der Pane-History. Damit die Tasten tmux erreichen, darf Ghostty sie nicht selbst konsumieren — deshalb die expliziten `ctrl+shift+{up,down,page_up,page_down,home,end}=unbind` nach dem Keybind-Block. Neue Ghostty-Keybinds auf `ctrl+shift+…` gegen diese tmux-Bindings prüfen.
 - **Tastatur:** tmux `extended-keys` (CSI u) und `terminal-features` greifen über das Muster `xterm*` — passt, solange Ghostty `term = xterm-ghostty` behält.

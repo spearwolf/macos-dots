@@ -1,6 +1,6 @@
 # macos-dots
 
-Dotfiles für macOS: [Ghostty](https://ghostty.org) als Terminal, darin tmux. Beide Configs teilen sich die TokyoNight-Palette und sind in den Tastenbelegungen aufeinander abgestimmt.
+Dotfiles für macOS: [Ghostty](https://ghostty.org) als Terminal, darin tmux. Beide Configs teilen sich die Kanagawa-Dragon-Palette und sind in den Tastenbelegungen aufeinander abgestimmt.
 
 ## Setup
 

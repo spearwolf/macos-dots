@@ -488,15 +488,13 @@ grapheme-width-method = legacy
 # be fixed in a future update:
 #
 #   - macOS: titlebar tabs style is not updated when switching themes.
-theme = Kanagawa Dragon
+theme = Dracula
 
 # Background color for the window.
 # Specified as either hex (`#RRGGBB` or `RRGGBB`) or a named X11 color.
-# Schwarz: füllt das Padding unter der tmux-Statuszeile, das "extend" wegen der
-# Powerline-Pfeile nicht einfärbt – passend zum schwarzen Notch-Streifen oben im
-# Vollbild. Die Panes malt tmux selbst dunkel (window-style in tmux.conf); ohne
-# tmux ist das Fenster also schwarz.
-background = #000000
+# Dunkler als Draculas #282a36 (zu grell), aber nicht so hart wie das
+# frühere #101118 – gleicher Blau-Violett-Stich wie die Dracula-Töne.
+background = #1e1f29
 
 # Foreground color for the window.
 # Specified as either hex (`#RRGGBB` or `RRGGBB`) or a named X11 color.
@@ -749,7 +747,7 @@ background = #000000
 #
 #   * `cell-background` - Match the cell background color.
 #     (Available since: 1.2.0)
-cursor-color = #ff6ac1
+cursor-color = #ff79c6
 
 # The opacity level (opposite of transparency) of the cursor. A value of 1
 # is fully opaque and a value of 0 is fully transparent. A value less than 0

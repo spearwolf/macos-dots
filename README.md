@@ -1,6 +1,6 @@
 # macos-dots
 
-Dotfiles für macOS: [Ghostty](https://ghostty.org) als Terminal, darin tmux. Ghostty läuft mit der Kanagawa-Dragon-Palette, tmux mit Dracula-Farben; in den Tastenbelegungen sind beide aufeinander abgestimmt.
+Dotfiles für macOS: [Ghostty](https://ghostty.org) als Terminal, darin tmux. Ghostty und tmux laufen beide mit Dracula-Farben; in den Tastenbelegungen sind beide aufeinander abgestimmt.
 
 ## Setup
 

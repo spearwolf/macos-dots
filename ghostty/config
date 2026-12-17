@@ -492,7 +492,11 @@ theme = Kanagawa Dragon
 
 # Background color for the window.
 # Specified as either hex (`#RRGGBB` or `RRGGBB`) or a named X11 color.
-# background = #282c34
+# Schwarz: füllt das Padding unter der tmux-Statuszeile, das "extend" wegen der
+# Powerline-Pfeile nicht einfärbt – passend zum schwarzen Notch-Streifen oben im
+# Vollbild. Die Panes malt tmux selbst dunkel (window-style in tmux.conf); ohne
+# tmux ist das Fenster also schwarz.
+background = #000000
 
 # Foreground color for the window.
 # Specified as either hex (`#RRGGBB` or `RRGGBB`) or a named X11 color.

@@ -1924,7 +1924,9 @@ window-padding-y = 1
 #   bottom.
 # * `equal` - Balance the padding equally on all sides without any
 #   top-padding cap. (Available since: 1.4.0)
-# window-padding-balance = false
+# Rasterrest auf alle Ränder verteilen statt ihn unten zu sammeln (sonst
+# dunkler Balken unter der tmux-Statuszeile, v. a. im Vollbild).
+window-padding-balance = true
 
 # The color of the padding area of the window. Valid values are:
 #
@@ -1945,7 +1947,8 @@ window-padding-y = 1
 #   do not look good extended.
 # * The nearest row contains a perfect fit powerline character. These
 #   don't look good extended.
-# window-padding-color = background
+# Padding in der Farbe der Randzeile füllen (z. B. tmux-Statuszeile).
+window-padding-color = extend
 
 # Synchronize rendering with the screen refresh rate. If true, this will
 # minimize tearing and align redraws with the screen but may cause input

@@ -46,7 +46,22 @@ defaults write com.mitchellh.ghostty NSUserKeyEquivalents -dict-add "Show All Ta
 
 Wirkt nach einem Neustart von Ghostty. In `ghostty/config` ist dafür der Ghostty-Default `cmd+shift+t=undo` per `unbind` freigegeben (Undo bleibt auf `cmd+z`). Der Menütitel muss exakt passen, Ghostty hat englische Menüs. Wieder entfernen: `defaults delete com.mitchellh.ghostty NSUserKeyEquivalents`.
 
-### 5. Beim Login starten
+### 5. Fensterrahmen mit JankyBorders
+
+Ghostty läuft ohne Fensterschatten (`macos-window-shadow = false`, sonst hat das Quick Terminal eine sichtbare Kante). Damit dunkle Fenster übereinander unterscheidbar bleiben, zieht [JankyBorders](https://github.com/FelixKratz/JankyBorders) einen Rahmen in abgedunkeltem Dracula-Lila um das aktive Ghostty-Fenster:
+
+```sh
+brew tap felixkratz/formulae
+brew trust --formula felixkratz/formulae/borders   # brew lädt Formeln aus Fremd-Taps erst nach Freigabe
+brew install felixkratz/formulae/borders
+mkdir -p ~/.config/borders
+ln -s "$PWD/borders/bordersrc" ~/.config/borders/bordersrc
+brew services start felixkratz/formulae/borders     # startet auch bei jedem Login
+```
+
+Ohne Argumente gestartet, führt `borders` `~/.config/borders/bordersrc` aus. Nach Änderungen an der Datei: `brew services restart felixkratz/formulae/borders`, oder `borders width=6.0` für einen Live-Test (ein zweiter Aufruf aktualisiert den laufenden Prozess).
+
+### 6. Beim Login starten
 
 Die Config setzt `initial-window = false`: Ghostty startet ohne Fenster und wartet im Hintergrund auf `cmd+^`. Damit das schon ab dem Login gilt, Ghostty als Anmeldeobjekt eintragen. Am einfachsten per Rechtsklick aufs Dock-Icon → Optionen → Bei der Anmeldung öffnen. Der Eintrag erscheint dann unter Systemeinstellungen → Allgemein → Anmeldeobjekte.
 

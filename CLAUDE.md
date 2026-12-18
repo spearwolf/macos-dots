@@ -4,13 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Was das ist
 
-Dotfiles für macOS, derzeit zwei Configs: `tmux.conf` und `ghostty/config`. Kein Build, kein Install-Skript, keine Tests. Kommentare in den Configs sind deutsch — neue Kommentare ebenso.
+Dotfiles für macOS, derzeit drei Configs: `tmux.conf`, `ghostty/config` und `borders/bordersrc` (JankyBorders). Kein Build, kein Install-Skript, keine Tests. Kommentare in den Configs sind deutsch — neue Kommentare ebenso.
 
 ## Installation / Verlinkung
 
 Setup-Schritte (Brew-Pakete, Font, Symlinks, Bedienungshilfen-Freigabe) stehen in `README.md` — bei Änderungen am Setup dort mitpflegen.
 
 - `tmux.conf` ist per Symlink aktiv: `~/.tmux.conf -> <repo>/tmux.conf` (Repo-Ort je nach Mac verschieden, z. B. `~/spaceland/macos-dots` oder `~/local/macos-dots`). Änderungen wirken also direkt auf die laufende Umgebung.
+- `borders/bordersrc` ebenso: `~/.config/borders/bordersrc -> <repo>/borders/bordersrc`, ausführbares Shell-Skript, läuft über `brew services` (`felixkratz/formulae/borders`). Neu laden: `brew services restart felixkratz/formulae/borders`.
 - `ghostty/config` ebenso: `~/.config/ghostty/config -> <repo>/ghostty/config`. Ghostty lädt danach noch `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` (leer) — was dort landet, überschreibt das Repo.
 
 ## Prüfen & Neu laden
@@ -42,6 +43,7 @@ Das Template wurde mit Ghostty 1.4 aus `ghostty +show-config --default --docs` n
 Die beiden Configs sind aufeinander abgestimmt; wer eine ändert, muss die andere mitdenken:
 
 - **Farben:** Beide Seiten nutzen Dracula. Ghostty mit `theme = Dracula`, aber `background = #1e1f29` — Draculas `#282a36` war zu grell. Unter der tmux-Statuszeile (`#282a36`) bleibt dadurch ein schmaler Padding-Streifen in der Ghostty-Hintergrundfarbe, weil `window-padding-color = extend` bei Powerline-Pfeilen in der Randzeile aussetzt — bewusst akzeptiert. Verworfen: `extend-always` (zieht jede Spalte samt abgeschnittener Pfeile nach unten) und ein abweichender Ghostty-`background` mit `window-style` in tmux (färbt jedes Ghostty-Fenster ohne tmux mit um). Vorher liefen Kanagawa Dragon mit `background = #101118` — zu kontrastreich; `#1e1f29` liegt dazwischen. tmux orientiert sich an Dracula: Statuszeile `#282a36`, Session-Segment `#bd93f9`, aktives Fenster `#44475a`, inaktive Fenster `#6272a4`, Prefix-Signal `#ff5555`. Pane-Trennlinien bewusst dezent (`#44475a` inaktiv, `#6272a4` aktiv) — ohne eigene `pane-border-style` nimmt tmux die helle Terminal-Vordergrundfarbe. Cursor in Dracula-Pink `#ff79c6`. Theme-Dateien liegen unter `/Applications/Ghostty.app/Contents/Resources/ghostty/themes/` (`Dracula`).
+- **Fensterrahmen:** Ghostty hat `macos-window-shadow = false` (wegen der Quick-Terminal-Kante) und `background-opacity = 0.9` mit `background-blur = 40`; Fenster übereinander wären dadurch kaum zu trennen. JankyBorders rahmt deshalb nur Ghostty (`whitelist="ghostty"` — der Prozessname, mit `"Ghostty"` erscheint kein Rahmen) und nur das aktive Fenster in `#8e6ebb` (Dracula-Lila `#bd93f9` um 25 % abgedunkelt; inaktiv transparent), 3 pt breit. Einen eigenen Fensterrahmen kann Ghostty nicht zeichnen.
 - **Cursor:** Ghostty setzt Block + Blink; tmux reicht DECSCUSR per `terminal-overrides` (`Ss`/`Se`) an Ghostty durch.
 - **Scroll-Keybinds:** tmux bindet `C-S-Up/Down/PPage/NPage/Home/End` (ohne Prefix) zum Scrollen der Pane-History. Damit die Tasten tmux erreichen, darf Ghostty sie nicht selbst konsumieren — deshalb die expliziten `ctrl+shift+{up,down,page_up,page_down,home,end}=unbind` nach dem Keybind-Block. Neue Ghostty-Keybinds auf `ctrl+shift+…` gegen diese tmux-Bindings prüfen.
 - **Tastatur:** tmux `extended-keys` (CSI u) und `terminal-features` greifen über das Muster `xterm*` — passt, solange Ghostty `term = xterm-ghostty` behält.

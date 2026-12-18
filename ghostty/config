@@ -945,7 +945,8 @@ background-opacity = 0.9
 #
 # On X11, blur can only be enabled when using the KWin compositor
 # as a part of KDE Plasma.
-background-blur = true
+# Staerker als der Default (20), damit Fenster dahinter mehr verwischen.
+background-blur = 40
 
 # The opacity level (opposite of transparency) of an unfocused split.
 # Unfocused splits by default are slightly faded out to make it easier to see

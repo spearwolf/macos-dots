@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# JankyBorders: Rahmen um das aktive Ghostty-Fenster, weil Ghostty ohne
+# Fensterschatten laeuft (macos-window-shadow = false) und dunkle Fenster
+# uebereinander sonst kaum zu unterscheiden sind.
+# Farben aus Dracula: aktiv = Session-Lila #bd93f9 um 25 % abgedunkelt, inaktiv unsichtbar.
+
+options=(
+	style=round
+	width=3.0
+	hidpi=on
+	active_color=0xff8e6ebb
+	inactive_color=0x00000000
+	# Prozessname (Binary), nicht App-Name: "Ghostty" greift nicht.
+	whitelist="ghostty"
+)
+
+borders "${options[@]}"

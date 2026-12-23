@@ -35,7 +35,13 @@ const float FLAME_PX        = 32.0; // maximale Hoehe grosser Flammen (32 px = 1
 const float FLAME_MIN_PX    = 3.0;  // Saum ueberall sonst
 const float FLAME_GAP       = 4.0;  // Abstand grosser Flammen (in Zungenbreiten)
 const float FLAME_SPARSE    = 0.62; // Schwelle 0..1: hoeher = seltener grosse Flammen
-const float FLAME_LIFE      = 0.12; // wie schnell grosse Flammen kommen und gehen (1/s)
+const float FLAME_LIFE      = 0.2;  // wie schnell grosse Flammen kommen und gehen (1/s)
+// Gegen Stillstand: die Flammenfelder wandern entlang des Rands. Die feinen
+// Zungen fahren mit ihrem Feld mit und bewegen sich darin nur relativ dazu.
+const float FLAME_DRIFT_PX  = 24.0; // Flammenfelder wandern (px/s)
+const float FLAME_WANDER_PX = 12.0; // Zungen relativ zu ihrem Feld (px/s, gegenlaeufig)
+const float FLAME_SWAY_PX   = 10.0; // Pendeln der Zungen wie im Wind (Amplitude px)
+const float FLAME_SWAY_SEC  = 14.0; // Dauer einer Pendelbewegung
 const float FLAME_SCALE_PX  = 14.0; // Breite einer Flammenzunge entlang des Rands
 const float FLAME_DETAIL_PX = 10.0; // Koernung nach innen
 const float FLAME_RISE_PX   = 10.0; // Aufstiegsgeschwindigkeit nach innen (px/s)
@@ -140,13 +146,21 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 
     // Flammen: "entlang des Rands" laeuft als Kreis durch 3D-Noise (keine Naht
     // beim Winkelsprung), "nach innen" scrollt mit der Zeit -> Zungen steigen auf.
-    float ringR = (iResolution.x + iResolution.y) * 2.0 / (TAU * FLAME_SCALE_PX);
-    vec2  ring  = vec2(cos(ang * TAU), sin(ang * TAU)) * ringR;
+    // Beide Felder wandern entlang des Rands (Winkelversatz), sonst stehen die
+    // Zungen fest an ihrem Platz. Das Pendeln hat eine ortsabhaengige Phase
+    // (ganzzahliges Vielfaches von ang, damit es am Winkelsprung stetig bleibt).
+    float perim = (iResolution.x + iResolution.y) * 2.0;
+    float ringR = perim / (TAU * FLAME_SCALE_PX);
+    float sway  = FLAME_SWAY_PX * sin(t * TAU / FLAME_SWAY_SEC + ang * TAU * 3.0);
+    float angF  = (ang + (t * (FLAME_WANDER_PX - FLAME_DRIFT_PX) + sway) / perim) * TAU;
+    float angE  = (ang - t * FLAME_DRIFT_PX / perim) * TAU;
+    vec2  ring  = vec2(cos(angF), sin(angF)) * ringR;
+    vec2  ringE = vec2(cos(angE), sin(angE)) * ringR;
     float fd    = max(d - (BORDER_PX - 1.0), 0.0);  // ab Innenkante des Rands
     float fn    = fbm3(vec3(ring, (fd - t * FLAME_RISE_PX) / FLAME_DETAIL_PX));
     // Grosse Flammen nur vereinzelt: grobes Rauschen entlang des Rands als Huelle.
     float env   = smoothstep(FLAME_SPARSE, FLAME_SPARSE + 0.2,
-                  vnoise3(vec3(ring / FLAME_GAP, t * FLAME_LIFE)));
+                  vnoise3(vec3(ringE / FLAME_GAP, t * FLAME_LIFE)));
     float hmax  = mix(FLAME_MIN_PX, FLAME_PX, env) * (0.6 + 0.4 * n);
     float flame = smoothstep(0.0, 0.3, fn - fd / hmax)
                 * (1.0 - 0.7 * smoothstep(0.0, hmax, fd))  // Spitzen weich auslaufend

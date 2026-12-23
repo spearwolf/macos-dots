@@ -17,7 +17,8 @@ const float RADIUS_TOP_PX    = 0.0;  // Ecken oben: eckig, darueber liegt die Ta
 const float RADIUS_BOTTOM_PX = 38.0; // Ecken unten: Fensterecke von macOS 27 (~36 px gemessen)
 const float TOP_DIM   = 0.03;  // Restanteil oben, damit Ghosttys blauer Fortschrittsbalken
                                // (OSC 9;4, Farbe nicht konfigurierbar) vorne bleibt
-const float TOP_FADE_PX = 80.0; // Uebergangszone zur gedimmten Oberkante
+const float TOP_FADE_PX = 960.0; // Uebergangszone zur gedimmten Oberkante
+                                 // (hoechstens die halbe Surface-Hoehe, s. mainImage)
 const float GLOW_PX   = 10.0;  // Reichweite des inneren Leuchtens
 const float SPIN_SEC  = 6.0;   // Dauer einer vollen Farbumdrehung
 const float PULSE_SEC = 2.4;   // Dauer eines Atemzugs
@@ -145,7 +146,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     float ang   = atan(p.y, p.x) / TAU;
     vec3  col   = mix(hue(ang + t / SPIN_SEC + (hn - 0.5) * HUE_WARP), vec3(1.0), PASTEL);
 
-    float top  = mix(1.0, TOP_DIM, smoothstep(hs.y - TOP_FADE_PX, hs.y - BORDER_PX, p.y));
+    // Kappung auf die halbe Hoehe: in kleinen Fenstern/Splits bleibt die Unterkante hell.
+    float topFade = min(TOP_FADE_PX, hs.y);
+    float top  = mix(1.0, TOP_DIM, smoothstep(hs.y - topFade, hs.y - BORDER_PX, p.y));
     fade *= top;
 
     // Grossflaechige Leuchtkraft: helle und dunkle Flecken wandern langsam.

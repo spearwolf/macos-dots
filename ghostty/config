@@ -3039,6 +3039,9 @@ quick-terminal-size = 40%
 # This can be changed at runtime and will affect all open terminals.
 # Pulsierender Regenbogen-Rahmen nur um das fokussierte Surface.
 # Pfad relativ zu ~/.config/ghostty, dort ist shaders/ ins Repo verlinkt.
+# Experiment: RGB-Glitch an vereinzelten Stellen. Muss VOR dem Rahmen stehen,
+# damit der Rahmen nicht mitglitcht. Zum Abschalten diese Zeile auskommentieren.
+custom-shader = shaders/rgb-glitch.glsl
 custom-shader = shaders/rainbow-border.glsl
 
 # If `true` (default), the focused terminal surface will run an animation

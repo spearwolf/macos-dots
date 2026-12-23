@@ -51,7 +51,7 @@ Wirkt nach einem Neustart von Ghostty. In `ghostty/config` ist dafür der Ghostt
 
 ### 5. Fensterrahmen: Regenbogen-Shader und JankyBorders
 
-Das fokussierte Ghostty-Surface bekommt per `custom-shader` einen pulsierenden Regenbogen-Rahmen (`ghostty/shaders/rainbow-border.glsl`). Ghostty rendert die Animation nur im fokussierten Surface. Die Tab-Titelleiste (`macos-titlebar-style = tabs`) zeichnet macOS selbst, der Rahmen beginnt deshalb darunter. Oben ist er gedimmt, damit Ghosttys blauer Fortschrittsbalken (OSC 9;4, Farbe nicht konfigurierbar) sichtbar bleibt. Nach Änderungen am Shader: `cmd+shift+,`. Kompiliert er nicht, ignoriert Ghostty ihn ohne Meldung.
+Das fokussierte Ghostty-Surface bekommt per `custom-shader` einen pulsierenden Regenbogen-Rahmen (`ghostty/shaders/rainbow-border.glsl`), mit wandernden hellen und dunklen Abschnitten und vereinzelten Flammen, die nach innen aufsteigen. Ghostty rendert die Animation nur im fokussierten Surface. Die Tab-Titelleiste (`macos-titlebar-style = tabs`) zeichnet macOS selbst, der Rahmen beginnt deshalb darunter. Oben ist er gedimmt, damit Ghosttys blauer Fortschrittsbalken (OSC 9;4, Farbe nicht konfigurierbar) sichtbar bleibt. Nach Änderungen am Shader: `cmd+shift+,`. Kompiliert er nicht, ignoriert Ghostty ihn ohne Meldung.
 
 Eine Animation über JankyBorders wurde verworfen: Das Programm kann nur feste Farben, Zwei-Farben-Verläufe und `glow`, und eine Update-Schleife mit 15 Aufrufen pro Sekunde kostete `borders` rund 37 % eines Kerns.
 

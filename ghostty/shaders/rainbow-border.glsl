@@ -1,6 +1,7 @@
 // Regenbogen-Rahmen fuer das fokussierte Ghostty-Surface.
 //
-// Ein konischer Farbverlauf dreht sich langsam um die Fenstermitte. Die
+// Ein konischer Farbverlauf dreht sich langsam um die Fenstermitte, lokal per
+// Noise verbogen, und jede Stelle atmet in eigener Phase. Die
 // Leuchtkraft ist nicht homogen: grossflaechiges Rauschen (fbm) wandert
 // langsam ueber das Fenster und dunkelt den Rand stellenweise deutlich ab.
 // Vom Rand steigen Flammen nach innen auf (hoechstens FLAME_PX), ruhig genug,
@@ -12,9 +13,9 @@
 // Alle Masse in Pixeln, auf Retina also 2 px = 1 pt.
 
 const float BORDER_PX = 3.0;   // Rahmenbreite
-const float RADIUS_TOP_PX    = 20.0; // Ecken oben: Surface beginnt unter der Tab-Leiste
+const float RADIUS_TOP_PX    = 0.0;  // Ecken oben: eckig, darueber liegt die Tab-Leiste
 const float RADIUS_BOTTOM_PX = 38.0; // Ecken unten: Fensterecke von macOS 27 (~36 px gemessen)
-const float TOP_DIM   = 0.15;  // Restanteil oben, damit Ghosttys blauer Fortschrittsbalken
+const float TOP_DIM   = 0.03;  // Restanteil oben, damit Ghosttys blauer Fortschrittsbalken
                                // (OSC 9;4, Farbe nicht konfigurierbar) vorne bleibt
 const float TOP_FADE_PX = 80.0; // Uebergangszone zur gedimmten Oberkante
 const float GLOW_PX   = 10.0;  // Reichweite des inneren Leuchtens
@@ -22,6 +23,13 @@ const float SPIN_SEC  = 6.0;   // Dauer einer vollen Farbumdrehung
 const float PULSE_SEC = 2.4;   // Dauer eines Atemzugs
 const float FADE_SEC  = 0.35;  // Einblenden nach Fokusgewinn
 const float PASTEL    = 0.35;  // Anteil Weiss, damit es zu Dracula passt
+
+// Farbe und Atmen nicht im Gleichtakt: ein eigenes Noise-Feld verbiegt den
+// Farbton lokal und gibt jeder Stelle eine eigene Puls-Phase.
+const float HUE_SCALE_PX = 500.0; // Groesse der Farbinseln
+const float HUE_DRIFT    = 0.03;  // Wandergeschwindigkeit (Rauschzellen pro s)
+const float HUE_WARP     = 0.6;   // lokale Farbtonverschiebung (Anteil des Farbkreises)
+const float PULSE_PHASE  = 1.5;   // Phasenversatz des Pulsierens (Umdrehungen)
 
 // Leuchtkraft-Rauschen: Deckkraft des Rands zwischen LUMA_MIN und LUMA_MAX.
 const float LUMA_MIN      = 0.12;  // dunkelste Stellen
@@ -132,9 +140,10 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 
     float t     = iTime;
     float fade  = clamp((iTime - iTimeFocus) / FADE_SEC, 0.0, 1.0);
-    float pulse = 0.5 + 0.5 * sin(t * TAU / PULSE_SEC);
+    float hn    = fbm(fragCoord / HUE_SCALE_PX + vec2(-0.6, 0.8) * t * HUE_DRIFT);
+    float pulse = 0.5 + 0.5 * sin(t * TAU / PULSE_SEC + hn * TAU * PULSE_PHASE);
     float ang   = atan(p.y, p.x) / TAU;
-    vec3  col   = mix(hue(ang + t / SPIN_SEC), vec3(1.0), PASTEL);
+    vec3  col   = mix(hue(ang + t / SPIN_SEC + (hn - 0.5) * HUE_WARP), vec3(1.0), PASTEL);
 
     float top  = mix(1.0, TOP_DIM, smoothstep(hs.y - TOP_FADE_PX, hs.y - BORDER_PX, p.y));
     fade *= top;

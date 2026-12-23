@@ -55,6 +55,8 @@ Das fokussierte Ghostty-Surface bekommt per `custom-shader` einen pulsierenden R
 
 Eine Animation über JankyBorders wurde verworfen: Das Programm kann nur feste Farben, Zwei-Farben-Verläufe und `glow`, und eine Update-Schleife mit 15 Aufrufen pro Sekunde kostete `borders` rund 37 % eines Kerns.
 
+**Stand:** Der `borders`-Dienst ist gestoppt (`brew services stop felixkratz/formulae/borders`, seit 2026-12-23), weil Shader und JankyBorders zusammen einen Doppelrahmen ergeben. Formel und `bordersrc` bleiben als Rückfallebene; wieder einschalten mit `brew services start felixkratz/formulae/borders`. Die Anleitung unten gilt für diesen Fall.
+
 Ghostty läuft ohne Fensterschatten (`macos-window-shadow = false`, sonst hat das Quick Terminal eine sichtbare Kante). Damit dunkle Fenster übereinander unterscheidbar bleiben, zieht [JankyBorders](https://github.com/FelixKratz/JankyBorders) einen Rahmen in abgedunkeltem Dracula-Lila um das aktive Ghostty-Fenster:
 
 ```sh

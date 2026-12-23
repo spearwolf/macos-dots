@@ -26,7 +26,10 @@ Die Dateien bleiben im Repo, im System liegen nur Symlinks darauf. Aus dem Repo-
 ln -s "$PWD/tmux.conf" ~/.tmux.conf
 mkdir -p ~/.config/ghostty
 ln -s "$PWD/ghostty/config" ~/.config/ghostty/config
+ln -s "$PWD/ghostty/shaders" ~/.config/ghostty/shaders
 ```
+
+Der Link auf `shaders` ist nötig, weil Ghostty den relativen Pfad `custom-shader = shaders/…` gegen `~/.config/ghostty` auflöst, nicht gegen das Repo.
 
 Liegt dort schon eine Datei, bricht `ln -s` ab. Die alte Datei dann vorher sichern oder entfernen.
 
@@ -46,7 +49,11 @@ defaults write com.mitchellh.ghostty NSUserKeyEquivalents -dict-add "Show All Ta
 
 Wirkt nach einem Neustart von Ghostty. In `ghostty/config` ist dafür der Ghostty-Default `cmd+shift+t=undo` per `unbind` freigegeben (Undo bleibt auf `cmd+z`). Der Menütitel muss exakt passen, Ghostty hat englische Menüs. Wieder entfernen: `defaults delete com.mitchellh.ghostty NSUserKeyEquivalents`.
 
-### 5. Fensterrahmen mit JankyBorders
+### 5. Fensterrahmen: Regenbogen-Shader und JankyBorders
+
+Das fokussierte Ghostty-Surface bekommt per `custom-shader` einen pulsierenden Regenbogen-Rahmen (`ghostty/shaders/rainbow-border.glsl`). Ghostty rendert die Animation nur im fokussierten Surface. Die Tab-Titelleiste (`macos-titlebar-style = tabs`) zeichnet macOS selbst, der Rahmen beginnt deshalb darunter. Oben ist er gedimmt, damit Ghosttys blauer Fortschrittsbalken (OSC 9;4, Farbe nicht konfigurierbar) sichtbar bleibt. Nach Änderungen am Shader: `cmd+shift+,`. Kompiliert er nicht, ignoriert Ghostty ihn ohne Meldung.
+
+Eine Animation über JankyBorders wurde verworfen: Das Programm kann nur feste Farben, Zwei-Farben-Verläufe und `glow`, und eine Update-Schleife mit 15 Aufrufen pro Sekunde kostete `borders` rund 37 % eines Kerns.
 
 Ghostty läuft ohne Fensterschatten (`macos-window-shadow = false`, sonst hat das Quick Terminal eine sichtbare Kante). Damit dunkle Fenster übereinander unterscheidbar bleiben, zieht [JankyBorders](https://github.com/FelixKratz/JankyBorders) einen Rahmen in abgedunkeltem Dracula-Lila um das aktive Ghostty-Fenster:
 
